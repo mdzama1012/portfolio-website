@@ -1,0 +1,58 @@
+---
+import { render } from "astro:content";
+import { getCollection } from "astro:content";
+import MainLayout from "../../layouts/MainLayout.astro";
+import { IconArrowLeft } from "@tabler/icons-astro";
+import Prose from "../../components/Prose.astro";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+
+  return projects.map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<MainLayout>
+  <div class="breadcrumbs text-sm mb-5">
+    <ul>
+      <li>
+        <a href="/">Home</a>
+      </li>
+      <li>
+        <a href="/#projects">Projects</a>
+      </li>
+      <li>{project.data.name}</li>
+    </ul>
+  </div>
+  <p class="font-mono uppercase text-accent mb-5">Project documentation</p>
+  <article class="mb-10">
+    <header class="mb-5">
+      <h1 class="text-3xl font-bold mb-2.5">
+        {project.data.name}
+        <a
+          class="mx-2.5 font-mono text-sm link link-primary"
+          href={project.data.github}
+        >
+          [source code]
+        </a>
+      </h1>
+      <ul class="flex flex-wrap items-center gap-2.5">
+        {project.data.technologies.map((technology) => (
+          <li class="badge badge-secondary badge-soft font-mono">
+            {technology}
+          </li>
+        ))}
+      </ul>
+    </header>
+
+    <Prose>
+      <Content />
+    </Prose>
+  </article>
+</MainLayout>

@@ -1,0 +1,50 @@
+---
+import { Image } from "astro:assets";
+import { IconFileDownload, IconArrowRight } from "@tabler/icons-astro";
+import profile from "../assets/zama.jpg";
+---
+
+<section id="hero" class="my-15 grid items-center gap-8 md:grid-cols-2">
+  <div>
+    <h2 class="mb-5 text-3xl font-bold font-handwritten">Hey, I am Zama</h2>
+    <h3 class="mb-5 text-xl text-accent font-handwritten">
+      Cloud Engineering, Infrastructure and Automation.
+    </h3>
+    <p class="mb-2.5">
+      I am a Cloud Engineer passionate about cloud technologies, AI, and the
+      intersection of the two. I'm currently building cloud projects and
+      preparing for the AWS SAA-C03 exam. My strengths are problem-solving,
+      troubleshooting, and helping others.
+    </p>
+    <p class="mb-5">
+      Previously, I worked as a Web Developer at an MSME startup, building with
+      web technologies and AWS. I'm now open to cloud roles where I can put my
+      skills and experience to work.
+    </p>
+
+    <div class="flex flex-wrap gap-3">
+      <a class="btn btn-primary btn-outline" href="#contact">
+        Let's Connect
+        <IconArrowRight />
+      </a>
+      <a
+        href="Zama_Zaidi_CV.pdf"
+        download="Zama_Zaidi_CV.pdf"
+        class="btn btn-primary"
+      >
+        Download CV
+        <IconFileDownload />
+      </a>
+    </div>
+  </div>
+
+  <div class="flex justify-center">
+    <Image
+      priority
+      src={profile}
+      alt="Zama Zaidi's profile headshot"
+      class="aspect-square object-cover rounded-xl"
+      width={400}
+    />
+  </div>
+</section>

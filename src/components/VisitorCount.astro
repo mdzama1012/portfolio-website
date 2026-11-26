@@ -1,0 +1,34 @@
+---
+import { IconEye } from "@tabler/icons-astro";
+---
+
+<div class="badge badge-soft badge-secondary font-mono">
+  <IconEye size="18" />
+  <span id="visitor-count-value">0</span>
+  Page Views
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const count = document.getElementById("visitor-count-value");
+    const key = "visitor-count-recorded";
+    const cachedViews = sessionStorage.getItem(`${key}-views`);
+
+    if (cachedViews) count && (count.textContent = cachedViews);
+    if (sessionStorage.getItem(key)) return;
+
+    sessionStorage.setItem(key, "true");
+
+    fetch(
+      "https://cx7vwc80qe.execute-api.ap-south-1.amazonaws.com/production",
+      { method: "PUT" },
+    )
+      .then((response) => response.json())
+      .then((data) => {
+        const views = JSON.parse(data.body).count.toLocaleString();
+        sessionStorage.setItem(`${key}-views`, views);
+        if (count) count.textContent = views;
+      })
+      .catch((error) => console.error("Error fetching visitor count:", error));
+  });
+</script>

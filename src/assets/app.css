@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@plugin "daisyui";
+
+@theme inline {
+  --font-handwritten: var(--font-shantell-sans);
+  --font-sans: var(--font-roboto);
+  --font-mono: var(--font-roboto-mono);
+}

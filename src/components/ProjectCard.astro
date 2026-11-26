@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+---
+
+<div class="card card-lg col-span-1 border">
+  <div class="card-body">
+    <h4 class="card-title">{project.data.name}</h4>
+    <p>{project.data.description}</p>
+    <div class="flex flex-wrap gap-2 my-2.5 font-mono">
+      {project.data.technologies.map((technology) => (
+        <div class="badge badge-soft badge-sm badge-secondary">
+          {technology}
+        </div>
+      ))}
+    </div>
+    <div class="card-actions justify-start font-mono">
+      <a href={project.data.github} class="link link-primary">
+        [code]
+      </a>
+      <a href={`projects/${project.id}`} class="link link-primary">
+        [view project]
+      </a>
+    </div>
+  </div>
+</div>

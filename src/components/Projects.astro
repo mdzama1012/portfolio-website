@@ -1,0 +1,21 @@
+---
+import { getCollection } from "astro:content";
+import ProjectCard from "./ProjectCard.astro";
+
+const projects = await getCollection("projects");
+---
+
+<section id="projects" class="mt-15 mb-15">
+  <h3 class="text-2xl mb-2.5 font-handwritten">
+    Projects & Hands-on ({projects.length})
+  </h3>
+  <p class="mb-5 text-base-content/50">
+    Cloud projects and tools that I have built and maintained over the time.
+    These showcase my hands-on experience with cloud technologies.
+  </p>
+  <div class="grid grid-cols-3 gap-5">
+    {projects.map((project) => (
+      <ProjectCard project={project} />
+    ))}
+  </div>
+</section>
